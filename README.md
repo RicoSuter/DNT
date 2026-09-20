@@ -197,6 +197,21 @@ You can add comments to the file as long as you keep them outside of the JSON bl
 }
 ```
 
+**Sample - Adding test projects as a separate mapping.**
+
+Because all projects from package mappings are included in the solution regardless of whether they are referenced, you can add test projects as a separate mapping.
+This way the test projects aren't referenced by your projects but can still be worked on within the solution.
+
+```json
+{
+  "solution": "MyOpcUaApp.sln",
+  "mappings": {
+    "NJsonSchema": "../../NJsonSchema/src/NJsonSchema/NJsonSchema.csproj",
+    "NJsonSchema-Tests": "../../NJsonSchema/src/NJsonSchema.Tests/NJsonSchema.Tests.csproj"
+  }
+}
+```
+
 Then switch to projects in the solution: 
 
 ```
