@@ -161,6 +161,8 @@ Create a `switcher.json` file and specify the solution to look for projects, and
 
 The command supports switching to project references where the NuGet package is built from a single project or when it is built from multiple projects, i.e. the package contains multiple libraries.
 
+You can add comments to the file as long as you keep them outside of the JSON block. Any comments included in the JSON block will be discarded.
+
 **Sample - single project per package:** Here we create a switcher file for [NSwag](http://nswag.org) which references libraries of [NJsonSchema](http://njsonschema.org) to work on both projects in a single solution: 
 
 ```json
@@ -191,6 +193,21 @@ The command supports switching to project references where the NuGet package is 
       "../UA-.NETStandard/Libraries/Opc.Ua.Gds.Client.Common/Opc.Ua.Gds.Client.Common.csproj",
       "../UA-.NETStandard/Libraries/Opc.Ua.Gds.Server.Common/Opc.Ua.Gds.Server.Common.csproj",
     ]
+  }
+}
+```
+
+**Sample - Adding test projects as a separate mapping.**
+
+Because all projects from package mappings are included in the solution regardless of whether they are referenced, you can add test projects as a separate mapping.
+This way the test projects aren't referenced by your projects but can still be worked on within the solution.
+
+```json
+{
+  "solution": "MyOpcUaApp.sln",
+  "mappings": {
+    "NJsonSchema": "../../NJsonSchema/src/NJsonSchema/NJsonSchema.csproj",
+    "NJsonSchema-Tests": "../../NJsonSchema/src/NJsonSchema.Tests/NJsonSchema.Tests.csproj"
   }
 }
 ```

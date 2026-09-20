@@ -30,4 +30,10 @@
 		<PackageReference Include="Microsoft.Build" Version="18.0.2" ExcludeAssets="runtime" />
 		<PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.0.2" ExcludeAssets="runtime" />
 	</ItemGroup>
+
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+			<_Parameter1>DNT.Tests</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
 </Project>

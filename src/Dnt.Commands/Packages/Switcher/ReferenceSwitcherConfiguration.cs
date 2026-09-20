@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Dnt.Commands.Infrastructure;
 using NConsole;
 using Newtonsoft.Json;
@@ -59,7 +60,37 @@ namespace Dnt.Commands.Packages.Switcher
         public void Save()
         {
             var json = JsonConvert.SerializeObject(this, Formatting.Indented);
+            json = IncludeExistingComments(json);
             File.WriteAllText(Path, json);
+        }
+        
+        /// <summary>
+        /// Includes comments from an existing configuration file.
+        /// Any lines before and after the json block are included. Lines within the json block are not.
+        /// </summary>
+        /// <returns>The JSON string with included comments</returns>
+        private string IncludeExistingComments(string json)
+        {
+            if (!File.Exists(Path))
+            {
+                return json;
+            }
+
+            List<string> jsonLines = json.Split(new[] { Environment.NewLine }, StringSplitOptions.None).ToList();
+            List<string> existingJsonLines = File.ReadAllLines(Path).ToList();
+
+            int jsonStartIndex = existingJsonLines.FindIndex(line => line.Trim().StartsWith("{"));
+            int jsonEndIndex = existingJsonLines.FindLastIndex(line => line.Trim().StartsWith("}"));
+
+            if (jsonStartIndex == -1 && jsonEndIndex == -1)
+            {
+                return json;
+            }
+
+            jsonLines.InsertRange(0, existingJsonLines.Take(jsonStartIndex));
+            jsonLines.AddRange(existingJsonLines.Skip(jsonEndIndex + 1));
+
+            return string.Join(Environment.NewLine, jsonLines);
         }
     }
 }
