@@ -136,7 +136,11 @@ namespace Dnt.Commands.Packages
         {
             var switchedProjects = new Dictionary<string, string>();
             var project = projectInformation.Project;
-            var projectDirectory = Path.GetFullPath(Path.GetDirectoryName(solutionProject.FilePath));
+            var projectDirectory = Path.GetFullPath(
+                Path.GetDirectoryName(solutionProject.FilePath.Contains(Path.DirectorySeparatorChar)
+                    ? solutionProject.FilePath
+                    : $@".\{Path.DirectorySeparatorChar}{solutionProject.FilePath}")
+            );
 
             var centralVersioning = project.GetProperty("CentralPackagesFile") != null   // https://github.com/microsoft/MSBuildSdks/tree/master/src/CentralPackageVersions
                 || project.GetPropertyValue("ManagePackageVersionsCentrally") == "true"; // https://github.com/NuGet/Home/wiki/Centrally-managing-NuGet-package-versions
