@@ -29,5 +29,6 @@
 		<PackageReference Include="System.Collections.Immutable" Version="10.0.1" />
 		<PackageReference Include="Microsoft.Build" Version="18.0.2" ExcludeAssets="runtime" />
 		<PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.0.2" ExcludeAssets="runtime" />
+		<PackageReference Include="System.Text.Json" Version="10.0.16" />
 	</ItemGroup>
 </Project>
